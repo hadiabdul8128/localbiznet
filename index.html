@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalBizNetwork — Find Local Businesses Near You | USA Business Directory</title>
+  <meta name="description" content="Discover and connect with trusted local businesses, solopreneurs, and micro-businesses across all 50 states. Search by service or city. List your business from $0/year.">
+  <meta name="keywords" content="local business directory, small business listings, find businesses near me, USA business directory, solopreneur directory">
+  <meta property="og:title" content="LocalBizNetwork — USA's Local Business Directory">
+  <meta property="og:description" content="Find trusted local businesses and solopreneurs across all 50 states.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.localbiznetwork.com/united-states">
+  <meta property="og:image" content="https://www.localbiznetwork.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.localbiznetwork.com/united-states">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="LocalBizNetwork Home">
+        <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#0D9488"/>
+          <path d="M8 22V14L16 8L24 14V22H19V17H13V22H8Z" fill="white"/>
+          <circle cx="16" cy="14" r="2" fill="#FCD34D"/>
+        </svg>
+        <span class="logo-text">Local<strong>Biz</strong>Network</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#search-section" class="nav-link">Search</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#browse-states" class="nav-link">Browse States</a>
+        <button class="nav-link nav-more-btn" id="moreMenuBtn" aria-expanded="false" aria-controls="moreMenu">
+          More
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+        <div class="more-menu" id="moreMenu">
+          <a href="#about">About LBN</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="/reseller">Reseller Program</a>
+          <a href="/digital-services">Digital Services</a>
+          <a href="/contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/login" class="btn btn-ghost">Log In</a>
+        <a href="#pricing" class="btn btn-primary btn-sm">List Your Business</a>
+      </div>
+
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#search-section" class="mobile-nav-link">Search</a>
+      <a href="#pricing" class="mobile-nav-link">Pricing</a>
+      <a href="#browse-states" class="mobile-nav-link">Browse States</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
+      <a href="/login" class="mobile-nav-link">Log In</a>
+      <a href="#pricing" class="btn btn-primary" style="margin-top:0.5rem;text-align:center;">List Your Business</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="search-section">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#0D9488" opacity="0.15"/><path d="M5 8L7 10L11 6" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Trusted by 15,000+ local businesses across 50 states
+      </div>
+      <h1 class="hero-title">Find Trusted Local<br>Businesses <span class="title-accent">Near You</span></h1>
+      <p class="hero-subtitle">Search thousands of vetted solopreneurs, micro-businesses, and local service pros — from plumbers to photographers, caterers to consultants.</p>
+
+      <div class="search-wrapper" id="searchWrapper">
+        <div class="search-bar" id="searchBar">
+          <div class="search-field search-field--service">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/>
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="serviceInput" placeholder="What do you need? (e.g. Plumber, Salon, CPA…)" autocomplete="off" aria-label="Search for a service or business">
+            <div class="autocomplete-dropdown" id="serviceDropdown"></div>
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-field search-field--location">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2C6.68 2 4 4.68 4 8C4 12.5 10 18 10 18C10 18 16 12.5 16 8C16 4.68 13.32 2 10 2ZM10 10.5C8.62 10.5 7.5 9.38 7.5 8C7.5 6.62 8.62 5.5 10 5.5C11.38 5.5 12.5 6.62 12.5 8C12.5 9.38 11.38 10.5 10 10.5Z" fill="currentColor"/>
+            </svg>
+            <input type="text" id="locationInput" placeholder="City or ZIP code" autocomplete="off" aria-label="Enter city or zip code">
+            <button class="geolocate-btn" id="geolocateBtn" aria-label="Use my location" title="Use my current location">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 2V4M9 14V16M2 9H4M14 9H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="autocomplete-dropdown" id="locationDropdown"></div>
+          </div>
+          <button class="search-btn" id="searchBtn" aria-label="Search">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="6" stroke="white" stroke-width="2"/>
+              <path d="M13.5 13.5L17 17" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Search</span>
+          </button>
+        </div>
+        <div class="search-tags">
+          <span class="search-tag-label">Popular:</span>
+          <button class="search-tag" data-service="Plumber">Plumber</button>
+          <button class="search-tag" data-service="Beauty Salon">Beauty Salon</button>
+          <button class="search-tag" data-service="Photographer">Photographer</button>
+          <button class="search-tag" data-service="Accountant">Accountant</button>
+          <button class="search-tag" data-service="Electrician">Electrician</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>15,000+</strong>
+          <span>Businesses Listed</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>50</strong>
+          <span>States Covered</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>130+</strong>
+          <span>Service Categories</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORIES ===================== -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Browse by Category</h2>
+        <p class="section-subtitle">Explore the most popular services people search for</p>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <!-- Populated by JS -->
+      </div>
+      <div class="category-more">
+        <button class="btn btn-outline" id="viewAllCategoriesBtn">View All 130+ Categories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURED LISTINGS ===================== -->
+  <section class="listings" id="listings">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Businesses</h2>
+          <p class="section-subtitle">Discover top-rated local businesses across the US</p>
+        </div>
+        <a href="/listings" class="btn btn-outline btn-sm">View All Listings</a>
+      </div>
+      <div class="listings-grid" id="listingsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATE BROWSER ===================== -->
+  <section class="browse-states" id="browse-states">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Browse by State</h2>
+        <p class="section-subtitle">Find businesses in your state — click to explore cities</p>
+      </div>
+      <div class="us-map-container" id="usMapContainer">
+        <div class="state-grid" id="stateGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RECENTLY ADDED ===================== -->
+  <section class="recently-added">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Recently Added</h2>
+        <p class="section-subtitle">New businesses joining LocalBizNetwork every day</p>
+      </div>
+      <div class="recent-feed" id="recentFeed">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRUST / TESTIMONIALS ===================== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What Business Owners Say</h2>
+        <p class="section-subtitle">Join thousands of happy solopreneurs and small business owners</p>
+      </div>
+      <div class="testimonial-carousel" id="testimonialCarousel">
+        <div class="testimonial-track" id="testimonialTrack">
+          <!-- Populated by JS -->
+        </div>
+        <div class="testimonial-nav">
+          <button class="testimonial-prev" id="testimonialPrev" aria-label="Previous testimonial">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 15L7 10L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="testimonial-dots" id="testimonialDots"></div>
+          <button class="testimonial-next" id="testimonialNext" aria-label="Next testimonial">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 5L13 10L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">List Your Business</h2>
+        <p class="section-subtitle">Get discovered by local customers — plans that grow with you</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-card-header">
+            <h3>Free Listing</h3>
+            <div class="pricing-price">
+              <span class="price-amount">$0</span>
+              <span class="price-period">/year</span>
+            </div>
+            <p class="pricing-desc">Get your business on the map</p>
+          </div>
+          <ul class="pricing-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Basic business profile
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Category &amp; city listing
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Contact info display
+            </li>
+            <li class="feature-disabled">
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 4L12 12M12 4L4 12" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+              No featured placement
+            </li>
+            <li class="feature-disabled">
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 4L12 12M12 4L4 12" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+              No photo gallery
+            </li>
+          </ul>
+          <a href="/register" class="btn btn-outline btn-block">Get Started Free</a>
+        </div>
+
+        <div class="pricing-card pricing-card--featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-card-header">
+            <h3>Featured Listing</h3>
+            <div class="pricing-price">
+              <span class="price-amount">$99</span>
+              <span class="price-period">/year</span>
+            </div>
+            <p class="pricing-desc">Stand out and get more customers</p>
+          </div>
+          <ul class="pricing-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Everything in Free
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <strong>Featured placement</strong> in search
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Photo gallery (up to 10)
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Star ratings &amp; reviews
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              SEO-optimized profile page
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Priority customer support
+            </li>
+          </ul>
+          <a href="/register?plan=featured" class="btn btn-primary btn-block">Get Featured — $99/yr</a>
+          <p class="pricing-note">That's less than $8.25/month</p>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card-header">
+            <h3>Premium Listing</h3>
+            <div class="pricing-price">
+              <span class="price-amount">$249</span>
+              <span class="price-period">/year</span>
+            </div>
+            <p class="pricing-desc">Maximum visibility + marketing</p>
+          </div>
+          <ul class="pricing-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Everything in Featured
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <strong>Top of category</strong> placement
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Monthly SEO blog article
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Social media promotion
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Custom business page URL
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L7 11L12 5" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Dedicated account manager
+            </li>
+          </ul>
+          <a href="/register?plan=premium" class="btn btn-outline btn-block">Go Premium</a>
+        </div>
+      </div>
+      <div class="pricing-trust">
+        <div class="pricing-trust-item">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 1L12.5 6.5L18.5 7L14 11.5L15.5 17.5L10 14.5L4.5 17.5L6 11.5L1.5 7L7.5 6.5L10 1Z" fill="#FCD34D"/></svg>
+          <span>4.8/5 average rating</span>
+        </div>
+        <div class="pricing-trust-item">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#0D9488" stroke-width="1.5" fill="none"/><path d="M2 8H18" stroke="#0D9488" stroke-width="1.5"/></svg>
+          <span>Cancel anytime</span>
+        </div>
+        <div class="pricing-trust-item">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C5.58 2 2 5.58 2 10C2 14.42 5.58 18 10 18C14.42 18 18 14.42 18 10C18 5.58 14.42 2 10 2ZM9 14L5 10L6.41 8.59L9 11.17L13.59 6.58L15 8L9 14Z" fill="#0D9488"/></svg>
+          <span>30-day money-back guarantee</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT / WHY LBN ===================== -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-content">
+        <h2 class="section-title">Why LocalBizNetwork?</h2>
+        <p>We're not Yelp. We're not a faceless aggregator. LocalBizNetwork was built specifically for <strong>solopreneurs and micro-businesses</strong> — the hair stylists, handymen, tutors, and caterers who power local economies but get lost on the big platforms.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L15 8.5L22 9.5L17 14.5L18 21.5L12 18L6 21.5L7 14.5L2 9.5L9 8.5L12 2Z" stroke="#0D9488" stroke-width="2" fill="none"/></svg>
+            </div>
+            <div>
+              <h4>Built for the Little Guy</h4>
+              <p>No pay-to-play extortion. Your listing works for you at every tier.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#0D9488" stroke-width="2" fill="none"/><path d="M8 12L11 15L16 9" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h4>Real SEO Value</h4>
+              <p>Each profile is a search-engine-optimized page that ranks for your service + city.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="#0D9488" stroke-width="2" fill="none"/></svg>
+            </div>
+            <div>
+              <h4>Human Support</h4>
+              <p>Talk to real people who care about your business success.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-stat-card">
+          <div class="about-stat-number" data-target="15000">0</div>
+          <div class="about-stat-label">Businesses Listed</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-number" data-target="50">0</div>
+          <div class="about-stat-label">States Covered</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-number" data-target="2500">0</div>
+          <div class="about-stat-label">Cities Represented</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-number" data-target="130">0</div>
+          <div class="about-stat-label">Service Categories</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-section">
+    <div class="container cta-inner">
+      <h2>Ready to Grow Your Local Business?</h2>
+      <p>Join 15,000+ solopreneurs and small businesses already getting discovered on LocalBizNetwork.</p>
+      <div class="cta-buttons">
+        <a href="/register" class="btn btn-primary btn-lg">List Your Business Free</a>
+        <a href="#search-section" class="btn btn-white btn-lg">Search Businesses</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo" aria-label="LocalBizNetwork">
+            <svg class="logo-icon" width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="#0D9488"/>
+              <path d="M8 22V14L16 8L24 14V22H19V17H13V22H8Z" fill="white"/>
+              <circle cx="16" cy="14" r="2" fill="#FCD34D"/>
+            </svg>
+            <span class="logo-text">Local<strong>Biz</strong>Network</span>
+          </a>
+          <p>Connecting consumers with local solopreneurs and micro-businesses since 2015.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M18 10C18 5.58 14.42 2 10 2C5.58 2 2 5.58 2 10C2 14 4.87 17.3 8.62 17.88V12.5H6.5V10H8.62V8.12C8.62 6.02 9.87 4.88 11.77 4.88C12.67 4.88 13.62 5.05 13.62 5.05V7.12H12.58C11.55 7.12 11.25 7.75 11.25 8.4V10H13.5L13.12 12.5H11.25V17.88C15.13 17.3 18 14 18 10Z" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M17.5 5.5C16.97 5.77 16.4 5.95 15.8 6.03C16.42 5.65 16.88 5.05 17.1 4.35C16.52 4.7 15.88 4.95 15.2 5.08C14.65 4.5 13.87 4.15 13 4.15C11.35 4.15 10.02 5.48 10.02 7.13C10.02 7.38 10.05 7.63 10.1 7.85C7.5 7.72 5.2 6.55 3.68 4.7C3.4 5.2 3.25 5.75 3.25 6.35C3.25 7.47 3.82 8.45 4.68 9.03C4.15 9.02 3.65 8.87 3.22 8.62V8.65C3.22 10.1 4.22 11.32 5.58 11.62C5.32 11.68 5.03 11.72 4.75 11.72C4.55 11.72 4.35 11.7 4.17 11.67C4.57 12.87 5.65 13.75 6.93 13.77C5.9 14.58 4.6 15.05 3.2 15.05C2.93 15.05 2.68 15.03 2.42 15C3.75 15.85 5.32 16.35 7 16.35C13 16.35 16.25 11.77 16.25 7.78L16.24 7.38C16.83 6.95 17.33 6.4 17.7 5.78L17.5 5.5Z" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15.5 3H4.5C3.67 3 3 3.67 3 4.5V15.5C3 16.33 3.67 17 4.5 17H15.5C16.33 17 17 16.33 17 15.5V4.5C17 3.67 16.33 3 15.5 3ZM7.5 14.5H5.5V8.5H7.5V14.5ZM6.5 7.5C5.83 7.5 5.25 6.95 5.25 6.25C5.25 5.55 5.83 5 6.5 5C7.17 5 7.75 5.55 7.75 6.25C7.75 6.95 7.17 7.5 6.5 7.5ZM14.5 14.5H12.5V11.5C12.5 10.67 11.83 10 11 10C10.17 10 9.5 10.67 9.5 11.5V14.5H7.5V8.5H9.5V9.5C9.97 8.83 10.83 8.25 11.75 8.25C13.27 8.25 14.5 9.48 14.5 11V14.5Z" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>For Consumers</h4>
+          <a href="/search">Search Businesses</a>
+          <a href="/categories">Browse Categories</a>
+          <a href="/states">Browse by State</a>
+          <a href="/recently-added">Recently Added</a>
+        </div>
+        <div class="footer-links">
+          <h4>For Business Owners</h4>
+          <a href="/register">List Your Business</a>
+          <a href="/pricing">Pricing Plans</a>
+          <a href="/digital-services">Digital Services</a>
+          <a href="/reseller">Reseller Program</a>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="/about">About Us</a>
+          <a href="/contact">Contact</a>
+          <a href="/blog">Blog</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 LocalBizNetwork. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
